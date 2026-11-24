@@ -13,6 +13,8 @@ permissions: read-all
 
 jobs:
   analysis:
+    # Scorecard publishes to the public OpenSSF service, which needs a public repository.
+    if: github.event.repository.visibility == 'public'
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     permissions:
