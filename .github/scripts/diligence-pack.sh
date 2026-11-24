@@ -49,4 +49,5 @@ fence="$(printf '\140\140\140')"
   (cd "$dir" && find . -maxdepth 1 -type f ! -name RELEASE-NOTES.md ! -name SHA256SUMS -printf '%P\n' | sort | sed 's/^/- /')
 } > "$dir/RELEASE-NOTES.md"
 
-(cd "$dir" && find . -maxdepth 1 -type f ! -name SHA256SUMS -printf '%P\n' | sort | xargs sha256sum > SHA256SUMS)
+sums="$(cd "$dir" && find . -maxdepth 1 -type f ! -name SHA256SUMS -printf '%P\n' | sort | xargs sha256sum)"
+printf '%s\n' "$sums" > "$dir/SHA256SUMS"

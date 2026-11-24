@@ -22,6 +22,8 @@ jobs:
       security-events: write
     uses: google/osv-scanner-action/.github/workflows/osv-scanner-reusable.yml@32d3cd482bdadfb38b186c0ad1b031902d55d932 # v2.7.1
     with:
+      # Uploading results needs code scanning (free once the repository is public).
+      upload-sarif: ${{ github.event.repository.visibility == 'public' }}
       scan-args: |-
         --allow-no-lockfiles
         -r
@@ -53,6 +55,8 @@ jobs:
       security-events: write
     uses: google/osv-scanner-action/.github/workflows/osv-scanner-reusable.yml@32d3cd482bdadfb38b186c0ad1b031902d55d932 # v2.7.1
     with:
+      # Uploading results needs code scanning (free once the repository is public).
+      upload-sarif: ${{ github.event.repository.visibility == 'public' }}
       download-artifact: release-sbom
       scan-args: |-
         -L
