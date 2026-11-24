@@ -1,0 +1,6 @@
+MOB proof repository
+Copyright 2026 Vlaander LTD
+
+The Apache License, Version 2.0 in LICENSE covers only the files in this repository (interfaces,
+tests, benchmark harness, workflows and documentation). It does not cover the MOB engine
+source code, which is licensed separately: https://www.vlaander.com/products/mob/
