@@ -21,7 +21,7 @@ Each one is labelled:
 
 ## Assurance
 
-- **Build**: mix · Credo (strict) · Dialyzer · clippy::pedantic · sanitizers, all run by scripts/ci.sh — passing (a GitHub Actions workflow is included; it has not yet run on hosted CI) (*Measured by Vlaander*)
+- **Build**: mix · Credo (strict) · Dialyzer · clippy::pedantic · sanitizers, all run by scripts/ci.sh — passing (a GitHub Actions workflow is included; the results above are from local runs of scripts/ci.sh, not hosted CI) (*Measured by Vlaander*)
 - **Formal verification**: 3 TLA+ specifications (ingest · routing · hedging), TLC model-checked on bounded instances, each with negative controls that fail as intended — passing (*Measured by Vlaander*)
 - **Concurrency**: MPSC ring with lock-free producers (no mutexes or system calls) under TSan · treasury invariants property-tested and model-checked — passing (*Measured by Vlaander*)
 - **Memory safety**: Rust NIF and C++ ring under ASan/UBSan · about 8.2 million fuzz executions across 4 targets (60 s each), 0 crashes · HMAC signatures compared with a constant-time comparison (subtle crate), and a dudect-style timing test with a deliberately leaky control shows no detectable leak — passing (*Measured by Vlaander*)

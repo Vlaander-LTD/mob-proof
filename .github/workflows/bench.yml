@@ -4,9 +4,10 @@
 # The sealed source and the build log are never printed, uploaded or attested; only the result file is.
 name: bench
 
+# Disabled: no self-hosted runner is in use (owner decision, 2026-10-08: no proof runners). It runs
+# only if started by hand, and would then wait for a vultr-bench runner that is not registered.
 on:
-  push:
-    tags: ["bench-*"]
+  workflow_dispatch:
 
 permissions: {}
 

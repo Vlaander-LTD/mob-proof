@@ -1,6 +1,8 @@
 # Benchmark harness
 
-How the "Measured by Vlaander" figures in `CLAIMS.md` are reproduced, in public, without publishing the source.
+> **Not running today.** `.github/workflows/bench.yml` is disabled: it needs a self-hosted runner that is not in use, so no attested result has been published in `results/`. The measured figures are on the product page.
+
+How the "Measured by Vlaander" figures in `CLAIMS.md` would be reproduced in public, without publishing the source, once the workflow runs.
 
 | File | What it does |
 |---|---|
