@@ -1,6 +1,6 @@
 # MOB claims
 
-Every figure published for MOB on https://www.vlaander.com/products/mob/, copied verbatim from the catalogue data of 2026-11-19.
+Every figure published for MOB on https://www.vlaander.com/products/mob/, copied verbatim from the catalogue data of 2026-12-16.
 Each one is labelled:
 
 - **Measured by Vlaander**: produced by Vlaander from the source archive buyers receive, on the hardware recorded below. A licensee can rerun it after delivery; from the first attested run on, the result file is in `results/`.
@@ -26,6 +26,7 @@ Each one is labelled:
 - **Concurrency**: MPSC ring with lock-free producers (no mutexes or system calls) under TSan · treasury invariants property-tested and model-checked — passing (*Measured by Vlaander*)
 - **Memory safety**: Rust NIF and C++ ring under ASan/UBSan · about 8.2 million fuzz executions across 4 targets (60 s each), 0 crashes · HMAC signatures compared with a constant-time comparison (subtle crate), and a dudect-style timing test with a deliberately leaky control shows no detectable leak — passing (*Measured by Vlaander*)
 - **Durability**: Group-commit WAL with pre-zeroed segments · no acknowledged intent lost in two kill -9 audits on the delivered archive — passing (*Measured by Vlaander*)
+- **Test coverage**: Lines by component: Rust 95.5% (functions 96.1%), C++ ring 97.1% (functions 100%, branches 86.5%), Elixir 68.5% (functions 74.1%); 80.7% for all three together, indicative only because the three tools count lines differently. No branch figure for Rust (stable toolchain) or Elixir (Erlang cover has no branch measure). From the project's own tests (cargo, mix test and the ring test); one property test failed in that run. cargo-llvm-cov 0.9.1, Erlang cover (OTP 26), g++ 13.3 and gcovr 8.8, measured by Vlaander on 16 November 2026 on the previous archive (SHA-256 75de34a9…7eb9); the archive delivered since 17 November 2026 changes only mix.exs and that property test's bound (*Measured by Vlaander*)
 - **Dependency surface**: 33 runtime Rust crates, all permissive (MIT/Apache-2.0/BSD/ISC/Zlib/CC0/BSL) · no runtime Hex packages · SBOM included (*Measured by Vlaander*)
 
 Rows on the product page that carry no figure are descriptions and are not repeated here.

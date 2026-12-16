@@ -20,11 +20,9 @@ Commercially, MOTR gives the operator an instrumented view of where basis points
 
 | Public in this repository (Apache-2.0, see `LICENSE`) | Not public |
 |---|---|
-| Interfaces: declarations only (`interfaces/`) | The engine's source code |
-| The black-box acceptance suite (`acceptance/`) | Build logs from the sealed source |
-| The benchmark harness, workloads and result schema (`bench/`) | Debug symbols |
-| Attested benchmark results, one file per run (`results/`) | |
-| The workflows that build, test, benchmark and scan (`.github/`) | |
+| An acceptance-test harness with one placeholder case (`acceptance/`) | The engine's source code |
+| The benchmark harness, workloads and result schema (`bench/`) | Build logs from the sealed source |
+| The workflows that lint and scan this repository (`.github/`); the benchmark and release workflows are kept for later and do not run today | Debug symbols |
 | Every claim, labelled measured or stated (`CLAIMS.md`) | |
 | Known bugs and unmeasured claims (`OPEN-FINDINGS.md`) | |
 
@@ -34,25 +32,25 @@ Schedule 1 of the Licence Agreement. The Apache-2.0 licence covers only the file
 
 ## How to verify before you buy
 
-Each release publishes a capped evaluation image built inside CI from the sealed source (the source
-itself never enters this repository, its logs or its artifacts). The image stops working 30 days after
-it is built and is capped as described in `eval/README.md`; symbols are stripped. Every image and every
-benchmark result is attested by GitHub Actions, so you can check where it was built and from which
-commit of this repository.
+What you can check today, before paying:
+
+- **Measured figures.** Every figure Vlaander measured is on the product page, with the date, hardware and
+  method, each labelled "Measured by Vlaander" or "Stated, not measured":
+  https://www.vlaander.com/products/mob/. A write-up of how it was measured, what the numbers do not show, and the open findings:
+  https://www.vlaander.com/benchmarks/mob/.
+- **Claims and open findings** in this repository: [`CLAIMS.md`](CLAIMS.md) and [`OPEN-FINDINGS.md`](OPEN-FINDINGS.md).
+- **The archive you would receive** is pinned by the SHA-256 above, which is also published in
+  [catalog.json](https://www.vlaander.com/catalog.json) and in Schedule 1 of the Licence Agreement.
+
+Not available today: this repository has no releases, no evaluation image, no hosted sandbox and no
+attested benchmark results. The benchmark and release workflows in `.github/` are kept for later and do
+not run (`bench.yml` is disabled). Nothing can be run against the engine before purchase.
+
+After purchase, check the archive you receive. The benchmark tools named on the product page ship with
+the source, so you can rerun the measurements on your own hardware.
 
 ```bash
-gh attestation verify results/<date>-bench.json -R Vlaander-LTD/mob-proof
-gh attestation verify oci://ghcr.io/vlaander-ltd/mob-eval:<version> -R Vlaander-LTD/mob-proof
-docker run --rm ghcr.io/vlaander-ltd/mob-eval:<version> ./acceptance/run.sh
-```
-
-Each release also carries a diligence pack as release assets: the SPDX SBOM of the evaluation image,
-the latest attested results, `OPEN-FINDINGS.md`, and a link to the current Licence Agreement.
-
-After purchase, check the archive you receive:
-
-```bash
-sha256sum MOB.tar.gz   # must equal source_sha256 in catalog.json and in the attested run
+sha256sum MOB.tar.gz   # must equal source_sha256 in catalog.json and in Schedule 1
 ```
 
 ## Claims and findings
@@ -67,4 +65,4 @@ See [`SECURITY.md`](SECURITY.md). Do not report vulnerabilities in public issues
 
 ---
 
-Vlaander LTD, RC 8298878, Federal Republic of Nigeria. Rendered from the Vlaander catalogue by `apps/web/scripts/new-proof-repo.ts` in Vlaander-Shop; edit the catalogue there, not this file.
+Vlaander LTD, RC 8298878, Federal Republic of Nigeria.

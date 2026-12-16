@@ -1,7 +1,7 @@
 # MOB open findings
 
 Known bugs, open review findings and unmeasured claims, mirroring the "Scope and maturity" section of
-https://www.vlaander.com/products/mob/#scope. Copied verbatim from the catalogue data of 2026-11-19.
+https://www.vlaander.com/products/mob/#scope. Copied verbatim from the catalogue data of 2026-12-16.
 
 ## Maturity
 
